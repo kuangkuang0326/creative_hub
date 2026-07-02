@@ -1,0 +1,437 @@
+/* ============================================================
+   CreativeHub — "SALON / 设计年鉴"
+   An archival design-annual aesthetic: warm paper, ink,
+   a single electric vermilion, editorial serif + curatorial mono.
+   ============================================================ */
+
+:root {
+  /* —— Type families —— */
+  --font-serif: "Fraunces", "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --font-sans: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* —— Course-required palette (课程设计文档 · 模块7.1) ——
+     背景 #ECF0F1 · 主色 #2C3E50 · 辅助 #3498DB · 强调 #E74C3C · 文字 #2C3E50 / #7F8C8D */
+  --paper: #ecf0f1;          /* 背景色 · 浅灰 */
+  --paper-deep: #dde4e7;     /* recessed surface (insets, placeholders) */
+  --surface: #ffffff;        /* cards — clean sheet lifting off the page */
+  --surface-muted: #f2f5f6;  /* secondary surface / fills */
+
+  /* —— Ink & text (主色调 / 文字色) —— */
+  --ink: #2c3e50;            /* 主色调 · 深蓝灰 — primary text & structure */
+  --ink-soft: #4a5a6a;       /* secondary text */
+  --muted: #7f8c8d;          /* 文字辅助色 — captions, metadata */
+  --line: #e0e6e9;           /* hairline rules */
+  --line-strong: #cbd4d9;    /* stronger dividers / input borders */
+
+  /* —— 辅助色 #3498DB — frequent interactive highlight —— */
+  --secondary: #3498db;
+  --secondary-deep: #2c7fc0; /* text-on-light / active */
+  --secondary-soft: #eaf3fb; /* blue wash */
+  --secondary-tint: rgba(52, 152, 219, 0.14);
+
+  /* —— 强调色 #E74C3C — sparing emphasis (likes, danger, hero accents) —— */
+  --accent: #e74c3c;
+  --accent-deep: #c0392b;    /* text-on-light / active */
+  --accent-soft: #fdecea;    /* red wash */
+  --accent-tint: rgba(231, 76, 60, 0.12);
+
+  /* —— Legacy aliases (kept so scoped styles keep resolving) —— */
+  --primary: #2c3e50;
+  --primary-soft: #4a5a6a;
+  --bg: #ecf0f1;
+  --text: #2c3e50;
+  --text-strong: #2c3e50;
+
+  /* —— Radii: crisp print objects, pills only where earned —— */
+  --radius-sm: 3px;
+  --radius: 5px;
+  --radius-lg: 9px;
+  --radius-pill: 999px;
+
+  /* —— Shadows: restrained; the signature is a hard risograph offset —— */
+  --shadow-xs: 0 1px 2px rgba(44, 62, 80, 0.06);
+  --shadow-sm: 0 1px 0 rgba(44, 62, 80, 0.04), 0 4px 16px rgba(44, 62, 80, 0.07);
+  --shadow-md: 0 2px 0 rgba(44, 62, 80, 0.05), 0 14px 34px rgba(44, 62, 80, 0.12);
+  --shadow-lg: 0 24px 56px rgba(44, 62, 80, 0.18);
+  --offset-ink: 5px 5px 0 var(--ink);
+  --offset-accent: 5px 5px 0 var(--secondary);
+
+  /* —— Type scale —— */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 16px;
+  --fs-lg: 19px;
+  --fs-xl: 24px;
+  --fs-2xl: 34px;
+  --fs-display: clamp(40px, 7vw, 92px);
+
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.62;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(52, 152, 219, 0.06), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  position: relative;
+}
+
+/* Paper grain — a faint tactile tooth over everything, below the chrome */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+::selection { background: var(--secondary); color: #fff; }
+
+/* —— Editorial serif headings (Latin → Fraunces, CJK → native serif) —— */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  font-variation-settings: "opsz" 40, "SOFT" 0, "WONK" 0;
+}
+
+/* —— Curatorial index label: mono, tracked, small caps energy —— */
+.eyebrow,
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow .accent,
+.label .accent { color: var(--accent-deep); }
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+}
+
+.hairline { height: 1px; background: var(--line-strong); border: 0; }
+
+select {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  background: var(--surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+select:hover { border-color: var(--ink); }
+select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+/* ---------------- Layout scaffolding ---------------- */
+
+.app-main {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 150px);
+  padding-top: 84px;
+}
+
+.container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+.page-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 44px 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.subtle {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- Panel (paper card) ---------------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+/* ---------------- Buttons ---------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 11px 22px;
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--offset-ink);
+}
+.btn:active { transform: translate(0, 0); box-shadow: none; }
+
+.btn.secondary { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+.btn.secondary:hover { box-shadow: var(--offset-ink); }
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn.ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--offset-accent);
+}
+
+.btn.danger { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn.danger:hover { box-shadow: var(--offset-ink); }
+
+.btn:disabled,
+.btn[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------------- Tags & chips ---------------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 5px 11px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  margin: 0 8px 8px 0;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.tag:hover {
+  border-color: var(--secondary);
+  color: var(--secondary-deep);
+  background: var(--secondary-soft);
+}
+
+/* ---------------- Backend shell ---------------- */
+
+.backend-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.backend-menu {
+  position: sticky;
+  top: 100px;
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+}
+
+.backend-menu a {
+  position: relative;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+}
+.backend-menu a:hover { background: var(--surface-muted); color: var(--ink); padding-left: 18px; }
+.backend-menu a.router-link-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------------- Metric cards (by-the-numbers) ---------------- */
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.metric-card strong {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 100, "WONK" 1;
+  text-transform: none;
+}
+
+/* ============================================================
+   Element Plus — retheme to the archival palette
+   ============================================================ */
+:root {
+  --el-color-primary: #3498db;
+  --el-color-primary-light-3: #5faee2;
+  --el-color-primary-light-5: #86c1e9;
+  --el-color-primary-light-7: #aed3f0;
+  --el-color-primary-light-8: #c2ddf4;
+  --el-color-primary-light-9: #eaf3fb;
+  --el-color-primary-dark-2: #2c7fc0;
+  --el-color-danger: #e74c3c;
+  --el-color-success: #27ae60;
+  --el-color-warning: #f39c12;
+
+  --el-font-family: var(--font-sans);
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 3px;
+
+  --el-text-color-primary: #2c3e50;
+  --el-text-color-regular: #4a5a6a;
+  --el-text-color-secondary: #7f8c8d;
+  --el-text-color-placeholder: #9aa7ad;
+
+  --el-bg-color: #ffffff;
+  --el-bg-color-overlay: #ffffff;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f2f5f6;
+  --el-fill-color-lighter: #f7f9fa;
+
+  --el-border-color: #cbd4d9;
+  --el-border-color-light: #e0e6e9;
+  --el-border-color-lighter: #eef2f4;
+  --el-border-color-extra-light: #f2f5f6;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--secondary);
+  --el-button-border-color: var(--secondary);
+  --el-button-hover-bg-color: var(--secondary-deep);
+  --el-button-hover-border-color: var(--secondary-deep);
+}
+.el-input__wrapper,
+.el-textarea__inner {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--line-strong) inset;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--secondary) inset, 0 0 0 3px var(--secondary-tint) !important;
+}
+.el-table th.el-table__cell {
+  background: var(--surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.el-message {
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+}
+
+/* ---------------- Motion ---------------- */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 820px) {
+  .app-main { padding-top: 66px; }
+  .page-title { align-items: start; flex-direction: column; gap: 8px; margin: 30px 0 18px; }
+  .backend-shell { grid-template-columns: 1fr; gap: 18px; }
+  .backend-menu { position: static; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .container { width: min(100% - 28px, 1180px); }
+  .metric-grid { grid-template-columns: 1fr; }
+}
